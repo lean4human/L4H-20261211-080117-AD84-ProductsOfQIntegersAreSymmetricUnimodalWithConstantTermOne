@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080117-AD84-ProductsOfQIntegersAreSymmetricUnimodalWithConstantTermOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $[m]_q=1+q+\\cdots+q^{m-1}$ and let $m_1,\\dots,m_s\\ge1$ be integers ($s\\ge0$; the empty product is $1$). Let $f=\\prod_{t=1}^s[m_t]_q=\\sum_i a_iq^i$ with degree $d$. Then all $a_i\\ge0$; $f$ is symmetric, $a_i=a_{d-i}$ for $0\\le i\\le d$; $f$ is unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$; and $a_0=1$.",
+          "title": "Products of q-integers are symmetric unimodal with constant term one",
+          "value": "Symmetry and unimodality of such products are classical and are the basic input for comparing coefficients at reflected positions, which is what bottom heaviness asks.\n\nAny symmetric unimodal polynomial is a nonnegative combination of centered blocks, each a q-integer multiplied by a power of the variable so that it occupies the exponents from the exponent of that power to the polynomial's degree minus that exponent (its layer expansion). The identity expressing the product of two q-integers as the sum, over shifts from zero to one less than the smaller of their two lengths, of the power of the variable with exponent the shift times the q-integer whose length is the sum of the two lengths minus one minus twice the shift, shows that multiplying by one more q-integer again yields such a combination. Induction on the number of factors gives the claim."
+        },
+        "zh": {
+          "statement": "设 $[m]_q=1+q+\\cdots+q^{m-1}$，$m_1,\\dots,m_s\\ge1$ 为整数（$s\\ge0$，空积为 $1$）。令 $f=\\prod_{t=1}^s[m_t]_q=\\sum_i a_iq^i$，次数为 $d$。则所有 $a_i\\ge0$；$f$ 对称，即对 $0\\le i\\le d$ 有 $a_i=a_{d-i}$；$f$ 单峰，具体形式为：只要 $0\\le i\\le j$ 且 $i+j\\le d$，就有 $a_i\\le a_j$；并且 $a_0=1$。",
+          "title": "q-整数的乘积是对称单峰的且常数项为一",
+          "value": "此类乘积的对称性与单峰性是经典结果，是比较对称位置系数（即底部偏重性所要求的）的基本输入。\n\n任何对称单峰多项式都是居中块的非负组合（其分层展开），每个块是一个 q-整数乘以变量的某次幂，占据从该幂次到多项式次数减去该幂次的指数范围。两个 q-整数之积等于如下各项之和：平移量从零取到两者长度中较小者减一，每一项是变量的平移量次幂乘以长度为两长度之和减一再减去两倍平移量的 q-整数；这一恒等式表明再乘一个 q-整数仍得到这样的组合。对因子个数归纳即得结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 88–89, 81–85",
+        "path": "README.md",
+        "prior_credit": "Proved here by Haobo Ma and Wenlin Zhang by an interval-layer argument. The paper describes the fact as classical and as Lemma 3 of Ma and Lemma 1 of Principia Math in Progress.",
+        "revision": "891f3f97383d8033ef7b2eb7b7cbb22f34a465ab",
+        "sha256": "0baf44ac4d224da42adbe82c80dbcc4313c77fe7667ec9922ef575708e5eca2e"
+      },
+      "state": "preparing",
+      "target_digest": "f30abb3356da5f5781be9d3de0f15d5d6d9d5df481e6598c43da65c2360bab75"
+    }
+  }
 }
