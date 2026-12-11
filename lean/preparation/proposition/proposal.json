@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $[m]_q=1+q+\\cdots+q^{m-1}$ and let $m_1,\\dots,m_s\\ge1$ be integers ($s\\ge0$; the empty product is $1$). Let $f=\\prod_{t=1}^s[m_t]_q=\\sum_i a_iq^i$ with degree $d$. Then all $a_i\\ge0$; $f$ is symmetric, $a_i=a_{d-i}$ for $0\\le i\\le d$; $f$ is unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$; and $a_0=1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial\n\n/-- The $q$-integer $[m]_q = 1 + q + \\cdots + q^{m-1}$ (note.tex §2). -/\nnoncomputable def qint (m : ℕ) : ℤ[X] := ∑ i ∈ Finset.range m, X ^ i\n\n/-- Lemma (products): every finite product of $[m]_q$ with $m \\ge 1$ has nonnegative\ncoefficients, is symmetric ($a_i = a_{d-i}$), unimodal in the source's form for symmetric\nsequences ($a_i \\le a_j$ whenever $i \\le j$, $i + j \\le d$), and has coefficient one at $q^0$;\nhere $d$ is the degree. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ms : List ℕ, (∀ m ∈ ms, 1 ≤ m) →\n    let f : ℤ[X] := (ms.map qint).prod\n    (∀ i : ℕ, 0 ≤ f.coeff i) ∧\n    (∀ i : ℕ, i ≤ f.natDegree → f.coeff i = f.coeff (f.natDegree - i)) ∧\n    (∀ i j : ℕ, i ≤ j → i + j ≤ f.natDegree → f.coeff i ≤ f.coeff j) ∧\n    f.coeff 0 = 1\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-891f3f97383d8033ef7b2eb7b7cbb22f34a465ab",
+  "reading": {
+    "en": {
+      "contribution": "Any symmetric unimodal polynomial is a nonnegative combination of centered blocks, each a q-integer multiplied by a power of the variable so that it occupies the exponents from the exponent of that power to the polynomial's degree minus that exponent (its layer expansion). The identity expressing the product of two q-integers as the sum, over shifts from zero to one less than the smaller of their two lengths, of the power of the variable with exponent the shift times the q-integer whose length is the sum of the two lengths minus one minus twice the shift, shows that multiplying by one more q-integer again yields such a combination. Induction on the number of factors gives the claim.",
+      "credit": "Proved here by Haobo Ma and Wenlin Zhang by an interval-layer argument. The paper describes the fact as classical and as Lemma 3 of Ma and Lemma 1 of Principia Math in Progress.",
+      "motivation": "Symmetry and unimodality of such products are classical and are the basic input for comparing coefficients at reflected positions, which is what bottom heaviness asks.",
+      "statement": "Let $[m]_q=1+q+\\cdots+q^{m-1}$ and let $m_1,\\dots,m_s\\ge1$ be integers ($s\\ge0$; the empty product is $1$). Let $f=\\prod_{t=1}^s[m_t]_q=\\sum_i a_iq^i$ with degree $d$. Then all $a_i\\ge0$; $f$ is symmetric, $a_i=a_{d-i}$ for $0\\le i\\le d$; $f$ is unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$; and $a_0=1$.",
+      "title": "Products of q-integers are symmetric unimodal with constant term one"
+    },
+    "zh": {
+      "contribution": "任何对称单峰多项式都是居中块的非负组合（其分层展开），每个块是一个 q-整数乘以变量的某次幂，占据从该幂次到多项式次数减去该幂次的指数范围。两个 q-整数之积等于如下各项之和：平移量从零取到两者长度中较小者减一，每一项是变量的平移量次幂乘以长度为两长度之和减一再减去两倍平移量的 q-整数；这一恒等式表明再乘一个 q-整数仍得到这样的组合。对因子个数归纳即得结论。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 通过区间分层论证在本文中证明。论文称这一事实是经典的，并对应于 Ma 的引理 3 和 Principia Math in Progress 的引理 1。",
+      "motivation": "此类乘积的对称性与单峰性是经典结果，是比较对称位置系数（即底部偏重性所要求的）的基本输入。",
+      "statement": "设 $[m]_q=1+q+\\cdots+q^{m-1}$，$m_1,\\dots,m_s\\ge1$ 为整数（$s\\ge0$，空积为 $1$）。令 $f=\\prod_{t=1}^s[m_t]_q=\\sum_i a_iq^i$，次数为 $d$。则所有 $a_i\\ge0$；$f$ 对称，即对 $0\\le i\\le d$ 有 $a_i=a_{d-i}$；$f$ 单峰，具体形式为：只要 $0\\le i\\le j$ 且 $i+j\\le d$，就有 $a_i\\le a_j$；并且 $a_0=1$。",
+      "title": "q-整数的乘积是对称单峰的且常数项为一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080117-AD84-ProductsOfQIntegersAreSymmetricUnimodalWithConstantTermOne",
+  "review_scope": {
+    "boundary_cases": "Empty product $f=1$ included (degree 0).",
+    "correspondence": {
+      "conclusion": "Nonnegative coefficients, symmetry, unimodality (in the source's equivalent form), constant coefficient one.",
+      "correspondence": "Finite products with multiplicity are encoded as `(ms.map qint).prod` over a `List ℕ` with all entries ≥ 1, including the empty product 1, in ℤ[X] so nonnegativity is a genuine claim. Symmetry `coeff i = coeff (d - i)` for i ≤ d and unimodality in the form the source itself declares equivalent under symmetry (a_i ≤ a_j for i ≤ j, i + j ≤ d), plus `coeff 0 = 1`, exactly cover 'symmetric and unimodal, with nonnegative coefficients and constant coefficient one'.",
+      "definitions": "$[m]_q=1+\\cdots+q^{m-1}$. For a polynomial of degree $d$ with coefficients $a_i$: symmetric means $a_i=a_{d-i}$ ($0\\le i\\le d$); for symmetric sequences unimodality is (per the source) equivalent to $a_i\\le a_j$ whenever $0\\le i\\le j$, $i+j\\le d$.",
+      "hypotheses": "$m_t\\ge1$ for all $t$.",
+      "reviewer": "site-review-XSWPp0hpg8pOwuZC_QCoXR43aYmY5fyZ21UH_iA6kX4",
+      "scope": "Original curated target direct-b6ef0c08f5c50d194c57c863 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $[m]_q=1+q+\\cdots+q^{m-1}$ and let $m_1,\\dots,m_s\\ge1$ be integers ($s\\ge0$; the empty product is $1$). Let $f=\\prod_{t=1}^s[m_t]_q=\\sum_i a_iq^i$ with degree $d$. Then all $a_i\\ge0$; $f$ is symmetric, $a_i=a_{d-i}$ for $0\\le i\\le d$; $f$ is unimodal in the form $a_i\\le a_j$ whenever $0\\le i\\le j$ and $i+j\\le d$; and $a_0=1$."
+    },
+    "dependencies": "Layer expansion $f=\\sum_j(a_j-a_{j-1})q^j[d-2j+1]_q$ and the interval identity for $[a]_q[b]_q$; induction on the number of factors.",
+    "domains": "A finite list of natural numbers $m_1,\\dots,m_s$; integer-coefficient polynomials; indices $i,j\\in\\mathbb N$.",
+    "nonvacuity": "E.g. $[2]_q[3]_q=1+2q+2q^2+q^3$; the source's identity $[a]_q[b]_q=\\sum_{t=0}^{\\min(a,b)-1}q^t[a+b-1-2t]_q$.",
+    "preparer": "site-publication-891f3f97383d8033ef7b2eb7b7cbb22f34a465ab",
+    "reviewer": "site-review-XSWPp0hpg8pOwuZC_QCoXR43aYmY5fyZ21UH_iA6kX4",
+    "source_sha256": "0baf44ac4d224da42adbe82c80dbcc4313c77fe7667ec9922ef575708e5eca2e",
+    "target_digest": "f30abb3356da5f5781be9d3de0f15d5d6d9d5df481e6598c43da65c2360bab75"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 88–89, 81–85",
+    "path": "README.md",
+    "prior_credit": "Proved here by Haobo Ma and Wenlin Zhang by an interval-layer argument. The paper describes the fact as classical and as Lemma 3 of Ma and Lemma 1 of Principia Math in Progress.",
+    "revision": "891f3f97383d8033ef7b2eb7b7cbb22f34a465ab",
+    "sha256": "0baf44ac4d224da42adbe82c80dbcc4313c77fe7667ec9922ef575708e5eca2e"
+  },
+  "source_digest": "0baf44ac4d224da42adbe82c80dbcc4313c77fe7667ec9922ef575708e5eca2e",
+  "sources": {
+    "README.md": {
+      "sha256": "0baf44ac4d224da42adbe82c80dbcc4313c77fe7667ec9922ef575708e5eca2e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The $q$-integer $[m]_q = 1 + q + \\cdots + q^{m-1}$ (note.tex §2). -/\nnoncomputable def qint (m : ℕ) : ℤ[X] := ∑ i ∈ Finset.range m, X ^ i\n\n/-- Lemma (products): every finite product of $[m]_q$ with $m \\ge 1$ has nonnegative\ncoefficients, is symmetric ($a_i = a_{d-i}$), unimodal in the source's form for symmetric\nsequences ($a_i \\le a_j$ whenever $i \\le j$, $i + j \\le d$), and has coefficient one at $q^0$;\nhere $d$ is the degree. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ms : List ℕ, (∀ m ∈ ms, 1 ≤ m) →\n    let f : ℤ[X] := (ms.map qint).prod\n    (∀ i : ℕ, 0 ≤ f.coeff i) ∧\n    (∀ i : ℕ, i ≤ f.natDegree → f.coeff i = f.coeff (f.natDegree - i)) ∧\n    (∀ i j : ℕ, i ≤ j → i + j ≤ f.natDegree → f.coeff i ≤ f.coeff j) ∧\n    f.coeff 0 = 1\n",
+    "state": "preparing",
+    "target_digest": "f30abb3356da5f5781be9d3de0f15d5d6d9d5df481e6598c43da65c2360bab75"
+  },
+  "target_id": "proposition"
+}
